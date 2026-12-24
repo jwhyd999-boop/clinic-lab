@@ -6,14 +6,14 @@
 .test-card.has-poster{cursor:zoom-in}
 .tc-shot{
   position:relative;display:block;border-radius:14px;overflow:hidden;
-  aspect-ratio:16/10;background:#0b1526;
+  aspect-ratio:4/3;background:#0b1526;
   box-shadow:inset 0 0 0 1px rgba(6,26,48,.06);
 }
-.tc-shot img{width:100%;height:100%;object-fit:cover;object-position:center 34%;display:block;
+.tc-shot img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;
   transition:transform .45s var(--ease)}
 .test-card.has-poster:hover .tc-shot img{transform:scale(1.05)}
 .tc-shot-tag{
-  position:absolute;bottom:8px;inset-inline-start:8px;
+  position:absolute;top:8px;inset-inline-start:8px;
   display:inline-flex;align-items:center;gap:5px;
   padding:5px 10px;border-radius:999px;
   background:rgba(6,20,36,.62);color:#fff;
