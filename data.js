@@ -27,6 +27,7 @@ window.LAB_DATA = {
     { name: "وظائف كبد",            code: "Liver",      cat: "chem" },
     { name: "وظائف كلى",            code: "Kidney",     cat: "chem" },
     { name: "دهون كاملة",           code: "Lipid",      cat: "chem" },
+    { name: "حمض اليوريك",          code: "Uric Acid",  cat: "chem" },
 
     { name: "غدة درقية",            code: "TSH / T3 / T4", cat: "hormones" },
     { name: "هرمونات",              code: "Hormones",   cat: "hormones" },
@@ -35,6 +36,7 @@ window.LAB_DATA = {
     { name: "فيتامين ب١٢",          code: "Vitamin B12", cat: "vitamins" },
     { name: "حديد",                 code: "Iron",       cat: "vitamins" },
     { name: "فيريتين",              code: "Ferritin",   cat: "vitamins" },
+    { name: "الكالسيوم والماغنيسيوم", code: "Calcium & Mg", cat: "vitamins" },
 
     { name: "بروتين سي التفاعلي",   code: "CRP",        cat: "immunity" },
     { name: "فيروس كبد B",          code: "HBV",        cat: "immunity" },
@@ -83,6 +85,8 @@ window.LAB_POSTERS = {
     "URINE CULTURE": "uculture-v2",
     "SWABS": "swabs-v2",
     "H. PYLORI": "hpylori",
+    "URIC ACID": "uricacid",
+    "CALCIUM": "calcium",
     "PSA": "psa-v2",
     "TUMOR MARKERS": "tumor-markers-v2",
     "ALLERGY": "allergy-v2",
@@ -90,6 +94,8 @@ window.LAB_POSTERS = {
   },
   // لو التحليل اتضاف من لوحة التحكم من غير كود، بنطابقه بالاسم
   byName: [
+    [/يوريك|uric/i, "uricacid"],
+    [/كالسيوم|ماغنيسيوم|calcium|magnesium/i, "calcium"],
     [/جرثومة|بكتيريا المعدة|pylori/i, "hpylori"],
     [/تراكمي|hba1c/i, "hba1c-v2"],
     [/مزرعة|culture/i, "uculture-v2"],
