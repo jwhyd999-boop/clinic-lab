@@ -1,0 +1,65 @@
+/* ============================================================
+   صور المعمل — الجاليري + عارض الصور الكبير
+   ============================================================ */
+#gallery{scroll-margin-top:84px}
+#gallery .gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:14px;
+  margin-top:28px;
+}
+#gallery .g-item{
+  position:relative;display:block;padding:0;border:0;
+  border-radius:16px;overflow:hidden;background:#0d1b2e;
+  cursor:zoom-in;aspect-ratio:1/1;
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+#gallery .g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+#gallery .g-item:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.36)}
+#gallery .g-item:hover img{transform:scale(1.04)}
+#gallery .g-item:focus-visible{outline:3px solid #35c8c0;outline-offset:3px}
+#gallery .g-item[hidden]{display:none}
+
+@media (max-width:900px){
+  #gallery .gallery-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+}
+@media (max-width:640px){
+  #gallery .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+}
+
+/* العارض الكبير */
+.g-lb{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(3,9,20,.94);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;opacity:0;transition:opacity .18s ease;
+}
+.g-lb[hidden]{display:none}
+.g-lb.open{opacity:1}
+.g-lb img{
+  max-width:min(94vw,900px);max-height:84vh;
+  border-radius:16px;background:#0a1526;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+.g-lb-close,.g-lb-nav{
+  position:absolute;display:grid;place-items:center;
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.16);color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.g-lb-close{top:14px;inset-inline-end:14px;font-size:18px}
+.g-lb-prev{right:14px;top:50%;transform:translateY(-50%)}
+.g-lb-next{left:14px;top:50%;transform:translateY(-50%)}
+.g-lb-close:hover,.g-lb-nav:hover{background:rgba(255,255,255,.28)}
+.g-lb-count{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  color:#cfe0f5;font-size:13px;letter-spacing:.04em;direction:rtl;
+}
+body.g-lb-lock{overflow:hidden}
+@media (max-width:640px){
+  .g-lb{padding:10px}
+  .g-lb img{max-width:96vw;max-height:78vh;border-radius:12px}
+  .g-lb-close,.g-lb-nav{width:42px;height:42px}
+}
