@@ -48,6 +48,7 @@ window.LAB_DATA = {
     { name: "تحليل براز",           code: "Stool",      cat: "micro" },
     { name: "مزرعة بول",            code: "Urine Culture", cat: "micro" },
     { name: "مسحات",                code: "Swabs",      cat: "micro" },
+    { name: "جرثومة المعدة",       code: "H. pylori",  cat: "micro" },
 
     { name: "تحليل حمل",            code: "Pregnancy",  cat: "pregnancy" }
   ]
@@ -81,6 +82,7 @@ window.LAB_POSTERS = {
     "STOOL": "stool-v2",
     "URINE CULTURE": "uculture-v2",
     "SWABS": "swabs-v2",
+    "H. PYLORI": "hpylori",
     "PSA": "psa-v2",
     "TUMOR MARKERS": "tumor-markers-v2",
     "ALLERGY": "allergy-v2",
@@ -88,6 +90,7 @@ window.LAB_POSTERS = {
   },
   // لو التحليل اتضاف من لوحة التحكم من غير كود، بنطابقه بالاسم
   byName: [
+    [/جرثومة|بكتيريا المعدة|pylori/i, "hpylori"],
     [/تراكمي|hba1c/i, "hba1c-v2"],
     [/مزرعة|culture/i, "uculture-v2"],
     [/فيروس|كبد\s*[bc]|hepatitis|hbv|hcv/i, "hepatitis-v2"],
