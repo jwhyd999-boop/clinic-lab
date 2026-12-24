@@ -82,8 +82,8 @@ window.LAB_POSTERS = {
     "URINE CULTURE": "uculture-v2",
     "SWABS": "swabs-v2",
     "PSA": "psa-v2",
-    "TUMOR MARKERS": "tumor-markers",
-    "ALLERGY": "allergy",
+    "TUMOR MARKERS": "tumor-markers-v2",
+    "ALLERGY": "allergy-v2",
     "PREGNANCY": "pregnancy-v2"
   },
   // لو التحليل اتضاف من لوحة التحكم من غير كود، بنطابقه بالاسم
@@ -106,8 +106,8 @@ window.LAB_POSTERS = {
     [/بول|urine/i, "urine-v2"],
     [/مسحة|مسحات|swab/i, "swabs-v2"],
     [/psa|بروستاتا|prostate/i, "psa-v2"],
-    [/أورام|اورام|دلالات|tumor|marker/i, "tumor-markers"],
-    [/حساسية|allerg/i, "allergy"],
+    [/أورام|اورام|دلالات|tumor|marker/i, "tumor-markers-v2"],
+    [/حساسية|allerg/i, "allergy-v2"],
     [/حمل|pregnan|hcg/i, "pregnancy-v2"],
     [/سكر|sugar|fbs|rbs|glucose/i, "sugar-v2"],
     [/صورة دم|دم كاملة|cbc|complete blood/i, "cbc-v2"]
