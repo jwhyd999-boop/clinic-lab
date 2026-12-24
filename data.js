@@ -80,6 +80,7 @@ window.LAB_POSTERS = {
     "URINE": "urine",
     "STOOL": "stool",
     "URINE CULTURE": "uculture",
+    "SWABS": "swabs",
     "PREGNANCY": "pregnancy"
   },
   // لو التحليل اتضاف من لوحة التحكم من غير كود، بنطابقه بالاسم
@@ -100,6 +101,7 @@ window.LAB_POSTERS = {
     [/crp|تفاعلي/i, "crp"],
     [/براز|stool/i, "stool"],
     [/بول|urine/i, "urine"],
+    [/مسحة|مسحات|swab/i, "swabs"],
     [/حمل|pregnan|hcg/i, "pregnancy"],
     [/سكر|sugar|fbs|rbs|glucose/i, "sugar"],
     [/صورة دم|دم كاملة|cbc|complete blood/i, "cbc"]
