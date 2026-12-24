@@ -481,3 +481,11 @@ button.cat-card div{display:flex;flex-direction:column;gap:2px}
   .logo-card{grid-template-columns:1fr 1fr;gap:6px;padding:12px}
   .logo-card .chip:nth-of-type(3){display:none}
 }
+
+/* موبايل: كارت اللوجو يتمدد مع محتواه */
+@media (max-width:640px){
+  .logo-card{aspect-ratio:auto;padding:14px 12px 16px;gap:6px}
+  .logo-full{margin-bottom:2px}
+  .chips-row{gap:6px}
+  .hero-visual{gap:12px}
+}
