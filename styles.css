@@ -489,3 +489,11 @@ button.cat-card div{display:flex;flex-direction:column;gap:2px}
   .chips-row{gap:6px}
   .hero-visual{gap:12px}
 }
+
+/* تصحيح أبعاد اللوجو في قسم عن المعمل + مساحة زرار الواتساب في الفوتر */
+.about-figure img{max-width:340px;height:auto}
+.about-figure{max-width:420px;justify-self:center;padding:16px}
+.footer-bottom{padding-bottom:64px}
+@media (max-width:640px){
+  .footer-bottom{padding-bottom:84px}
+}
