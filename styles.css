@@ -497,3 +497,7 @@ button.cat-card div{display:flex;flex-direction:column;gap:2px}
 @media (max-width:640px){
   .footer-bottom{padding-bottom:84px}
 }
+
+/* منع الهيدر الثابت من تغطية بداية الأقسام */
+section[id],#tests,#packages,#home-visit,#booking,#results,#about,#faq,#contact{scroll-margin-top:92px}
+@media (max-width:860px){section[id]{scroll-margin-top:82px}}
