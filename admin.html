@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم Clinic Lab</title>
+<link rel="icon" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#12B8AC;--teal2:#0B7C86;--ink:#0B2A32;--muted:#5D7C84;--line:#DCEBEE;--bg:#F4FAFB}
+*{box-sizing:border-box}
+body{margin:0;font-family:Almarai,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+header.top img{width:52px;height:40px;object-fit:contain;background:#04070F;border-radius:12px;padding:2px}
+header.top h1{font-size:1.05rem;margin:0}
+header.top span{font-size:.75rem;color:var(--muted);display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px -22px rgba(11,58,68,.5)}
+label{display:block;font-size:.8rem;font-weight:700;color:#3F6068;margin:10px 0 4px}
+input,select,textarea{width:100%;font-family:inherit;font-size:.95rem;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,184,172,.15)}
+button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-size:.9rem}
+.primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}
+.ghost{background:#EAF6F7;color:var(--teal2)}
+.danger{background:#FDECEC;color:#C0272D}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;overflow:auto}
+.tabs button{flex:1;background:transparent;color:#3F6068;white-space:nowrap;padding:9px 10px;font-size:.85rem}
+.tabs button.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hide{display:none!important}
+.tlist{display:grid;gap:8px;margin-top:12px}
+.titem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#FBFDFD}
+.titem b{font-size:.9rem;font-weight:800}
+.titem small{color:var(--muted);font-size:.72rem;display:block}
+.titem .sp{margin-inline-start:auto;display:flex;gap:6px}
+.titem button{padding:7px 10px;font-size:.78rem}
+.msg{border-radius:12px;padding:10px 12px;font-size:.85rem;font-weight:700;margin-top:10px}
+.msg.err{background:#FDECEC;color:#B32026}
+.msg.ok{background:#E7F8F1;color:#0C7A4F}
+.hint{font-size:.75rem;color:var(--muted)}
+.tog{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tog input{width:20px;height:20px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="logo-mark.webp" alt="">
+    <div><h1>لوحة تحكم Clinic Lab</h1><span>إدارة الموقع والتحاليل والتنبيهات</span></div>
+  </header>
+
+  <section id="loginView" class="card">
+    <label for="u">اسم المستخدم</label>
+    <input id="u" autocomplete="username" placeholder="cliniclab">
+    <label for="p">كلمة السر</label>
+    <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div id="loginMsg" class="msg err hide"></div>
+    <div style="margin-top:14px"><button class="primary" id="loginBtn" style="width:100%">دخول</button></div>
+    <p class="hint" style="margin-top:10px">المستخدم وكلمة السر زي ما اتفقنا. تقدر تغيّرهم من تبويب «الحساب» بعد الدخول.</p>
+  </section>
+
+  <div id="app" class="hide">
+    <div class="tabs">
+      <button data-tab="tests" class="on">التحاليل</button>
+      <button data-tab="site">بيانات الموقع</button>
+      <button data-tab="notice">التنبيهات</button>
+      <button data-tab="account">الحساب</button>
+    </div>
+
+    <section id="tab-tests">
+      <div class="card">
+        <b>إضافة تحليل</b>
+        <div class="row"><div><label>اسم التحليل</label><input id="tName" placeholder="مثال: فيتامين د"></div>
+        <div><label>الكود (اختياري)</label><input id="tCode" placeholder="Vitamin D"></div></div>
+        <label>القسم</label><select id="tCat"></select>
+        <div style="margin-top:12px"><button class="primary" id="addTest">إضافة التحليل</button></div>
+        <div id="testMsg" class="msg hide"></div>
+      </div>
+      <div class="card"><b>التحاليل الحالية</b><div id="tlist" class="tlist"></div></div>
+    </section>
+
+    <section id="tab-site" class="hide">
+      <div class="card">
+        <b>بيانات المعمل</b>
+        <div class="row"><div><label>الاسم بالإنجليزي</label><input id="sName"></div><div><label>الاسم بالعربي</label><input id="sNameAr"></div></div>
+        <div class="row"><div><label>السطر التحتي</label><input id="sSubline"></div><div><label>الشعار</label><input id="sSlogan"></div></div>
+        <label>العنوان</label><input id="sAddress">
+        <div class="row"><div><label>رقم الموبايل ١</label><input id="sPhone1"></div><div><label>رقم الموبايل ٢</label><input id="sPhone2"></div></div>
+        <div class="row"><div><label>واتساب ١ (دولي بدون +)</label><input id="sWa1"></div><div><label>واتساب ٢</label><input id="sWa2"></div></div>
+        <label>عنوان الصفحة الرئيسية</label><input id="sHero">
+        <label>النص تحت العنوان</label><textarea id="sHeroSub"></textarea>
+        <label>نص «عن المعمل»</label><textarea id="sAbout"></textarea>
+        <label>اللوجو (صورة من جهازك)</label>
+        <input id="sLogo" type="file" accept="image/*">
+        <p class="hint">بنصغّر الصورة أوتوماتيك عشان الموقع يفضل سريع.</p>
+        <div style="margin-top:12px"><button class="primary" id="saveSite">حفظ التعديلات</button></div>
+        <div id="siteMsg" class="msg hide"></div>
+      </div>
+    </section>
+
+    <section id="tab-notice" class="hide">
+      <div class="card">
+        <b>تنبيه يظهر لكل الزوار</b>
+        <div class="tog"><input type="checkbox" id="nActive"><label for="nActive" style="margin:0">تشغيل التنبيه</label></div>
+        <label>نوع التنبيه</label>
+        <select id="nType"><option value="discount">خصم / عرض</option><option value="closed">المعمل قافل النهاردة</option></select>
+        <label>نص التنبيه</label>
+        <textarea id="nText" placeholder="مثال: خصم ٢٠٪ على تحاليل الدم النهاردة"></textarea>
+        <div style="margin-top:12px"><button class="primary" id="saveNotice">نشر التنبيه</button>
+        <button class="ghost" id="clearNotice" style="margin-inline-start:8px">إيقاف</button></div>
+        <div id="noticeMsg" class="msg hide"></div>
+      </div>
+    </section>
+
+    <section id="tab-account" class="hide">
+      <div class="card">
+        <b>تغيير كلمة السر</b>
+        <label>كلمة السر الحالية</label><input id="pOld" type="password">
+        <label>كلمة السر الجديدة</label><input id="pNew" type="password">
+        <div style="margin-top:12px"><button class="primary" id="savePass">تغيير</button>
+        <button class="danger" id="logout" style="margin-inline-start:8px">خروج</button></div>
+        <div id="accMsg" class="msg hide"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var B=window.LAB_BACKEND, C=window.LAB_CONFIG, H={apikey:B.key};
+  var token=localStorage.getItem("cl_token")||"";
+  var email=localStorage.getItem("cl_email")||"";
+  var $=function(s){return document.querySelector(s)};
+  var settings={};
+  var cats=(window.LAB_DATA&&window.LAB_DATA.categories)||[];
+
+  function msg(id,text,ok){var e=$(id);if(!e)return;e.textContent=text;e.className="msg "+(ok?"ok":"err");}
+  function api(path,opt){opt=opt||{};opt.headers=Object.assign({},H,{"Content-Type":"application/json"},opt.headers||{});if(token)opt.headers.Authorization="Bearer "+token;return fetch(B.url+path,opt).then(function(r){return r.json().catch(function(){return null}).then(function(j){return {ok:r.ok,status:r.status,body:j}})})}
+
+  function show(){var on=!!token;$("#app").classList.toggle("hide",!on);$("#loginView").classList.toggle("hide",on);if(on){loadSettings();loadTests();}}
+
+  function login(){
+    var u=($("#u").value||"").trim().toLowerCase(), p=$("#p").value||"";
+    if(!u||!p){msg("#loginMsg","اكتب المستخدم وكلمة السر.",false);return;}
+    var mail=u.indexOf("@")>-1?u:u+"@"+B.domain;
+    msg("#loginMsg","بندخل…",true);
+    fetch(B.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:B.key},body:JSON.stringify({email:mail,password:p})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(res){
+        if(!res.ok||!res.j.access_token){msg("#loginMsg","المستخدم أو كلمة السر غلط.",false);return;}
+        token=res.j.access_token;email=mail;
+        localStorage.setItem("cl_token",token);localStorage.setItem("cl_email",email);
+        msg("#loginMsg","",true);$("#p").value="";show();
+      }).catch(function(){msg("#loginMsg","مشكلة في الاتصال. جرّب تاني.",false)});
+  }
+
+  function loadSettings(){
+    api("/rest/v1/cliniclab_settings?select=data&id=eq.1").then(function(r){
+      settings=(r.body&&r.body[0]&&r.body[0].data)||{};
+      var v=function(k,d){return settings[k]!==undefined?settings[k]:d};
+      $("#sName").value=v("name",C.name);$("#sNameAr").value=v("nameAr",C.nameAr);
+      $("#sSubline").value=v("subline",C.subline);$("#sSlogan").value=v("slogan",C.slogan);
+      $("#sAddress").value=v("address",C.address);
+      $("#sPhone1").value=v("phonePrimary",C.phonePrimary);$("#sPhone2").value=v("phoneSecondary",C.phoneSecondary);
+      $("#sWa1").value=v("whatsappPrimary",C.whatsappPrimary);$("#sWa2").value=v("whatsappSecondary",C.whatsappSecondary);
+      $("#sHero").value=v("heroTitle",C.heroTitle);$("#sHeroSub").value=v("heroSub",C.heroSub);
+      $("#sAbout").value=v("aboutText",C.aboutText);
+      var n=settings.notice||{};
+      $("#nActive").checked=!!n.active;$("#nType").value=n.type||"discount";$("#nText").value=n.text||"";
+    });
+  }
+
+  function saveSettings(patch){
+    var data=Object.assign({},settings,patch);
+    return api("/rest/v1/cliniclab_settings?id=eq.1",{method:"PATCH",headers:{"Prefer":"return=representation"},body:JSON.stringify({data:data,updated_at:new Date().toISOString()})}).then(function(r){
+      if(r.ok){settings=data;return true}
+      if(r.status===401){logout();return false}
+      return false;
+    });
+  }
+
+  function loadTests(){
+    api("/rest/v1/cliniclab_tests?select=id,name,code,cat,sort&order=sort.asc").then(function(r){
+      var rows=r.body||[];var box=$("#tlist");box.innerHTML="";
+      if(!rows.length){box.innerHTML='<p class="hint">مفيش تحاليل مضافة. التحاليل الافتراضية ظاهرة على الموقع لحد ما تضيف هنا.</p>';return;}
+      rows.forEach(function(t){
+        var d=document.createElement("div");d.className="titem";
+        d.innerHTML='<div><b></b><small></small></div><div class="sp"><button class="ghost ed">تعديل</button><button class="danger del">حذف</button></div>';
+        d.querySelector("b").textContent=t.name;
+        d.querySelector("small").textContent=(t.code||"")+" · "+(catName(t.cat));
+        d.querySelector(".del").onclick=function(){ if(!confirm("تحذف "+t.name+"؟"))return;
+          api("/rest/v1/cliniclab_tests?id=eq."+t.id,{method:"DELETE"}).then(loadTests); };
+        d.querySelector(".ed").onclick=function(){
+          var name=prompt("اسم التحليل:",t.name); if(name===null)return;
+          var code=prompt("الكود:",t.code||""); if(code===null)return;
+          api("/rest/v1/cliniclab_tests?id=eq."+t.id,{method:"PATCH",body:JSON.stringify({name:name,code:code})}).then(loadTests);
+        };
+        box.appendChild(d);
+      });
+    });
+  }
+
+  function catName(id){for(var i=0;i<cats.length;i++)if(cats[i].id===id)return cats[i].name;return id}
+
+  function addTest(){
+    var name=($("#tName").value||"").trim();if(!name){msg("#testMsg","اكتب اسم التحليل.",false);return;}
+    var body={name:name,code:($("#tCode").value||"").trim(),cat:$("#tCat").value,sort:(Date.now()%100000)};
+    api("/rest/v1/cliniclab_tests",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(body)}).then(function(r){
+      if(r.ok){msg("#testMsg","اتضاف ✔",true);$("#tName").value="";$("#tCode").value="";loadTests();}
+      else if(r.status===401){logout()}else{msg("#testMsg","مش اتعمل. جرّب تاني.",false)}
+    });
+  }
+
+  function saveNotice(){
+    var n={active:$("#nActive").checked,type:$("#nType").value,text:($("#nText").value||"").trim()};
+    if(n.active&&!n.text){msg("#noticeMsg","اكتب نص التنبيه الأول.",false);return;}
+    saveSettings({notice:n}).then(function(ok){msg("#noticeMsg",ok?"اتحفظ ✔ هيظهر على الموقع خلال لحظات.":"مش اتحفظ.",ok)});
+  }
+
+  function logout(){token="";email="";localStorage.removeItem("cl_token");localStorage.removeItem("cl_email");show();}
+
+  function changePass(){
+    var oldP=$("#pOld").value||"", newP=$("#pNew").value||"";
+    if(newP.length<6){msg("#accMsg","كلمة السر الجديدة لازم ٦ حروف على الأقل.",false);return;}
+    fetch(B.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:B.key},body:JSON.stringify({email:email,password:oldP})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(res){
+        if(!res.ok){msg("#accMsg","كلمة السر الحالية غلط.",false);return null;}
+        return fetch(B.url+"/auth/v1/user",{method:"PUT",headers:{"Content-Type":"application/json",apikey:B.key,Authorization:"Bearer "+res.j.access_token},body:JSON.stringify({password:newP})})
+          .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})});
+      })
+      .then(function(res){ if(!res)return;
+        if(res.ok){msg("#accMsg","اتغيرت ✔ استخدمها في الدخول الجاي.",true);$("#pOld").value="";$("#pNew").value="";}
+        else{msg("#accMsg","مش اتعملت. جرّب كلمة أقوى.",false)} });
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){
+    var sel=$("#tCat");cats.forEach(function(c){var o=document.createElement("option");o.value=c.id;o.textContent=c.name;sel.appendChild(o)});
+    $("#loginBtn").onclick=login;
+    $("#p").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+    $("#addTest").onclick=addTest;
+    $("#saveNotice").onclick=saveNotice;
+    $("#clearNotice").onclick=function(){$("#nActive").checked=false;saveNotice();};
+    $("#logout").onclick=logout;
+    $("#savePass").onclick=changePass;
+    document.querySelectorAll(".tabs button").forEach(function(b){
+      b.onclick=function(){
+        document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+        ["tests","site","notice","account"].forEach(function(t){$("#tab-"+t).classList.toggle("hide",t!==b.dataset.tab)});
+      };
+    });
+    $("#sLogo").onchange=function(e){
+      var f=e.target.files[0];if(!f)return;
+      var img=new Image(),rd=new FileReader();
+      rd.onload=function(){img.onload=function(){
+        var c=document.createElement("canvas"),w=420,h=Math.round(420*img.height/img.width);
+        c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+        var d=c.toDataURL("image/webp",0.9);
+        saveSettings({logoData:d}).then(function(ok){msg("#siteMsg",ok?"اتحفظ اللوجو ✔":"اللوجو كبير أو مش اتحفظ.",ok)});
+      };img.src=rd.result;};
+      rd.readAsDataURL(f);
+    };
+    $("#saveSite").onclick=function(){
+      saveSettings({name:$("#sName").value.trim(),nameAr:$("#sNameAr").value.trim(),subline:$("#sSubline").value.trim(),slogan:$("#sSlogan").value.trim(),address:$("#sAddress").value.trim(),phonePrimary:$("#sPhone1").value.trim(),phoneSecondary:$("#sPhone2").value.trim(),whatsappPrimary:$("#sWa1").value.replace(/\D/g,""),whatsappSecondary:$("#sWa2").value.replace(/\D/g,""),heroTitle:$("#sHero").value.trim(),heroSub:$("#sHeroSub").value.trim(),aboutText:$("#sAbout").value.trim()})
+        .then(function(ok){msg("#siteMsg",ok?"اتحفظ ✔":"مش اتحفظ. راجع الأرقام وجرّب تاني.",ok)});
+    };
+    show();
+  });
+})();
+</script>
+</body>
+</html>
