@@ -52,3 +52,69 @@ window.LAB_DATA = {
     { name: "تحليل حمل",            code: "Pregnancy",  cat: "pregnancy" }
   ]
 };
+
+/* ============================================================
+   بوسترات التحاليل — كل تحليل ليه بوستر واحد، واللي ملهاش بوستر
+   بيفضل نص بس. الملفات في مجلد posters/ (اسم البوستر + -t للمصغّر).
+   ============================================================ */
+window.LAB_POSTERS = {
+  byCode: {
+    "CBC": "cbc",
+    "PT / INR": "ptinr",
+    "ESR": "esr",
+    "FBS": "sugar",
+    "RBS": "sugar",
+    "HBA1C": "hba1c",
+    "LIVER": "liver",
+    "KIDNEY": "kidney",
+    "LIPID": "lipids",
+    "TSH / T3 / T4": "thyroid",
+    "HORMONES": "hormones",
+    "VITAMIN D": "vitd",
+    "VITAMIN B12": "b12",
+    "IRON": "iron",
+    "FERRITIN": "iron",
+    "CRP": "crp",
+    "HBV": "hepatitis",
+    "HCV": "hepatitis",
+    "URINE": "urine",
+    "STOOL": "stool",
+    "URINE CULTURE": "uculture",
+    "PREGNANCY": "pregnancy"
+  },
+  // لو التحليل اتضاف من لوحة التحكم من غير كود، بنطابقه بالاسم
+  byName: [
+    [/تراكمي|hba1c/i, "hba1c"],
+    [/مزرعة|culture/i, "uculture"],
+    [/فيروس|كبد\s*[bc]|hepatitis|hbv|hcv/i, "hepatitis"],
+    [/فيتامين\s*د|vitamin\s*d/i, "vitd"],
+    [/ب\s*[١1]٢|b\s*12/i, "b12"],
+    [/فيريتين|ferritin|حديد|iron/i, "iron"],
+    [/كبد|liver/i, "liver"],
+    [/كل[ويى]|kidney|renal/i, "kidney"],
+    [/دهون|كوليسترول|lipid|cholesterol/i, "lipids"],
+    [/غدة|درقي|tsh|thyroid/i, "thyroid"],
+    [/هرمون|hormone/i, "hormones"],
+    [/ترسيب|esr/i, "esr"],
+    [/سيولة|\bpt\b|inr/i, "ptinr"],
+    [/crp|تفاعلي/i, "crp"],
+    [/براز|stool/i, "stool"],
+    [/بول|urine/i, "urine"],
+    [/حمل|pregnan|hcg/i, "pregnancy"],
+    [/سكر|sugar|fbs|rbs|glucose/i, "sugar"],
+    [/صورة دم|دم كاملة|cbc|complete blood/i, "cbc"]
+  ]
+};
+
+// بيرجّع اسم ملف البوستر للتحليل، أو null لو ملهوش بوستر
+window.posterFor = function (test) {
+  var map = window.LAB_POSTERS;
+  if (!map || !test) return null;
+  var code = String(test.code || "").toUpperCase().replace(/\s*\/\s*/g, " / ").replace(/\s+/g, " ").trim();
+  if (code && map.byCode[code]) return map.byCode[code];
+  var name = String(test.name || "");
+  for (var i = 0; i < map.byName.length; i++) {
+    if (map.byName[i][0].test(name)) return map.byName[i][1];
+  }
+  return null;
+};

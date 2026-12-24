@@ -36,6 +36,12 @@
     return '<svg class="ico" aria-hidden="true"><use href="#i-' + id + '"></use></svg>';
   }
 
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
   function niceDate(v) {
     if (!v) return "";
     var parts = String(v).split("-");
@@ -127,7 +133,15 @@
     var list = DATA.tests.filter(matches);
     grid.innerHTML = list.map(function (t) {
       var msg = (CFG.priceAskText || "السلام عليكم، عايز أعرف سعر تحليل") + ": " + t.name + (t.code ? " (" + t.code + ")" : "") + ".";
-      return '<article class="test-card">' +
+      var poster = (window.posterFor ? window.posterFor(t) : null);
+      var shot = poster
+        ? '<div class="tc-shot"><img src="posters/' + poster + '-t.webp" alt="بوستر ' + esc(t.name) + '" loading="lazy" decoding="async" width="540" height="540"><span class="tc-shot-tag">' + icon("search") + " شوف البوستر</span></div>"
+        : "";
+      return '<article class="test-card' + (poster ? " has-poster" : "") + '"' +
+        (poster
+          ? ' data-poster="' + poster + '" data-name="' + esc(t.name) + '" data-code="' + esc(t.code || "") + '" data-cat="' + esc(catName(t.cat)) + '" tabindex="0" role="button" aria-label="' + esc(t.name) + ' — شوف البوستر والتفاصيل"'
+          : "") + ">" +
+        shot +
         '<div class="tc-top"><span class="tc-ico">' + icon(catIcon(t.cat)) + "</span><div>" +
         '<div class="tc-name">' + t.name + "</div>" +
         (t.code ? '<span class="tc-code">' + t.code + "</span>" : "") +

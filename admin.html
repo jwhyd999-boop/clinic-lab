@@ -55,12 +55,11 @@ button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:1
 
   <section id="loginView" class="card">
     <label for="u">اسم المستخدم</label>
-    <input id="u" autocomplete="username" placeholder="cliniclab">
+    <input id="u" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
     <label for="p">كلمة السر</label>
-    <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+    <input id="p" type="password" autocomplete="off" placeholder="">
     <div id="loginMsg" class="msg err hide"></div>
     <div style="margin-top:14px"><button class="primary" id="loginBtn" style="width:100%">دخول</button></div>
-    <p class="hint" style="margin-top:10px">المستخدم وكلمة السر زي ما اتفقنا. تقدر تغيّرهم من تبويب «الحساب» بعد الدخول.</p>
   </section>
 
   <div id="app" class="hide">
@@ -132,8 +131,8 @@ button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:1
 <script>
 (function(){
   var B=window.LAB_BACKEND, C=window.LAB_CONFIG, H={apikey:B.key};
-  var token=localStorage.getItem("cl_token")||"";
-  var email=localStorage.getItem("cl_email")||"";
+  var token=sessionStorage.getItem("cl_token")||"";
+  var email=sessionStorage.getItem("cl_email")||"";
   var $=function(s){return document.querySelector(s)};
   var settings={};
   var cats=(window.LAB_DATA&&window.LAB_DATA.categories)||[];
@@ -153,7 +152,7 @@ button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:1
       .then(function(res){
         if(!res.ok||!res.j.access_token){msg("#loginMsg","المستخدم أو كلمة السر غلط.",false);return;}
         token=res.j.access_token;email=mail;
-        localStorage.setItem("cl_token",token);localStorage.setItem("cl_email",email);
+        sessionStorage.setItem("cl_token",token);sessionStorage.setItem("cl_email",email);
         msg("#loginMsg","",true);$("#p").value="";show();
       }).catch(function(){msg("#loginMsg","مشكلة في الاتصال. جرّب تاني.",false)});
   }
@@ -221,7 +220,7 @@ button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:1
     saveSettings({notice:n}).then(function(ok){msg("#noticeMsg",ok?"اتحفظ ✔ هيظهر على الموقع خلال لحظات.":"مش اتحفظ.",ok)});
   }
 
-  function logout(){token="";email="";localStorage.removeItem("cl_token");localStorage.removeItem("cl_email");show();}
+  function logout(){token="";email="";sessionStorage.removeItem("cl_token");sessionStorage.removeItem("cl_email");show();}
 
   function changePass(){
     var oldP=$("#pOld").value||"", newP=$("#pNew").value||"";
@@ -271,6 +270,13 @@ button{font-family:inherit;font-weight:800;border:0;border-radius:12px;padding:1
     show();
   });
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var u = document.getElementById("u"), p = document.getElementById("p");
+  if (u) u.value = "";
+  if (p) p.value = "";
+});
 </script>
 </body>
 </html>
