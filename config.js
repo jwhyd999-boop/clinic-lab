@@ -34,6 +34,18 @@ window.LAB_CONFIG = {
   noticeFooter: "الأسعار والمواعيد وصور المعمل هتُضاف قريبًا. للاستفسار: واتساب."
 };
 
+/* أقسام التحاليل — متاحة للوحة التحكم حتى لو data.js مش محمّل */
+window.LAB_DATA = window.LAB_DATA || { categories: [
+  { id: "blood", name: "الدم", icon: "drop" },
+  { id: "chem", name: "الكيمياء والسكر", icon: "flask" },
+  { id: "hormones", name: "الهرمونات والغدة", icon: "pulse" },
+  { id: "vitamins", name: "الفيتامينات والمعادن", icon: "sun" },
+  { id: "immunity", name: "المناعة والفيروسات", icon: "shield" },
+  { id: "tumors", name: "الأورام", icon: "ribbon" },
+  { id: "micro", name: "الميكروبيولوجي", icon: "micro" },
+  { id: "pregnancy", name: "الحمل والخصوبة", icon: "heart" }
+], tests: [] };
+
 /* ---------- تحميل المحتوى من لوحة التحكم ---------- */
 (function () {
   "use strict";
@@ -64,7 +76,15 @@ window.LAB_CONFIG = {
       a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener");
     });
     var h1 = document.getElementById("heroTitle");
-    if (h1 && C.heroTitle) h1.innerHTML = C.heroTitle.replace(/(بنتيجة دقيقة)/, '<span class="grad">$1</span>');
+    if (h1 && C.heroTitle) {
+      var ht = C.heroTitle;
+      if (ht.indexOf("|") > -1) {
+        var pp = ht.split("|");
+        h1.innerHTML = pp[0] + "<br><span class=\"grad\">" + pp[1] + "</span>";
+      } else {
+        h1.innerHTML = ht.replace(/(بنتيجة دقيقة)/, '<span class="grad">$1</span>');
+      }
+    }
     var lede = document.querySelector(".hero .lede");
     if (lede && C.heroSub) lede.textContent = C.heroSub;
     var about = document.querySelector(".about-copy > p");
