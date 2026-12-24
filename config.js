@@ -132,6 +132,11 @@ window.LAB_DATA = window.LAB_DATA || { categories: [
     bar.querySelector(".cln-x").addEventListener("click", function () { bar.remove(); });
   }
 
+  function escAttr(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
   function paintTests(tests) {
     var grid = document.getElementById("testsGrid");
     if (!grid || !tests.length) return;
@@ -140,7 +145,15 @@ window.LAB_DATA = window.LAB_DATA || { categories: [
     grid.innerHTML = tests.map(function (t) {
       var cat = cats[t.cat] || { name: "", icon: "flask" };
       var msg = C.priceAskText + ": " + t.name + (t.code ? " (" + t.code + ")" : "") + ".";
-      return '<article class="test-card in">' +
+      var poster = (window.posterFor ? window.posterFor(t) : null);
+      var shot = poster
+        ? '<div class="tc-shot"><img src="posters/' + poster + '-t.webp" alt="بوستر ' + escAttr(t.name) + '" loading="lazy" decoding="async" width="540" height="540"><span class="tc-shot-tag"><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg> شوف البوستر</span></div>'
+        : "";
+      return '<article class="test-card in' + (poster ? " has-poster" : "") + '"' +
+        (poster
+          ? ' data-poster="' + poster + '" data-name="' + escAttr(t.name) + '" data-code="' + escAttr(t.code || "") + '" data-cat="' + escAttr(cat.name) + '" tabindex="0" role="button" aria-label="' + escAttr(t.name) + ' — شوف البوستر والتفاصيل"'
+          : "") + ">" +
+        shot +
         '<div class="tc-top"><span class="tc-ico"><svg class="ico" aria-hidden="true"><use href="#i-' + cat.icon + '"></use></svg></span><div>' +
         '<div class="tc-name">' + t.name + "</div>" +
         (t.code ? '<span class="tc-code">' + t.code + "</span>" : "") +
